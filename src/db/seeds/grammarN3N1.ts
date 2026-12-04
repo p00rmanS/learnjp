@@ -164,7 +164,7 @@ export const n2Lessons: ConceptLesson[] = [
     summary: 'Kahit na, sa kabila ng.',
     body: [
       `〜にもかかわらず ay "sa kabila ng" o "kahit na". Pormal, madalas sa balita at ulat. あめにもかかわらず、たくさんの ひとが あつまりました = Sa kabila ng ulan, maraming tao ang nagtipon.`,
-      `Puwede itong gamitin sa pandiwa at adjective: さむいにもかかわらず, ねつが あるにもかかわらず. Para sa pangngalan at na-adj, tuwiran (だ ay tinatanggal o な ay ginagamit).`,
+      `Puwede itong gamitin pagkatapos ng pandiwa at i-adj: さむいにもかかわらず, ねつが あるにもかかわらず. Pagkatapos ng pangngalan at na-adj, karaniwang may である o だ muna: びょうきであるにもかかわらず.`,
       `Katulad ng のに, pero mas pormal at hindi nagpapahayag ng reklamo o sama ng loob, kaya mas neutral.`,
     ],
     examples: [
@@ -184,7 +184,7 @@ export const n2Lessons: ConceptLesson[] = [
     body: [
       `〜に対して (nitaishite) ay may tatlong gamit. (1) "Tungo sa" isang tao o bagay: おきゃくさまに たいして ていねいです (magalang sa mga customer).`,
       `(2) "Kumpara sa": あにが おとなしいのに たいして、おとうとは にぎやかです = Habang tahimik ang kuya, madaldal naman ang bunso.`,
-      `(3) "Laban sa": さんせい に たいして はんたい = taliwas sa pagsang-ayon. Ang katulad na parirala ay 〜について (tungkol sa), kaya huwag silang paghalu-haluin.`,
+      `(3) "Laban sa": さんせいに たいして はんたい = taliwas sa pagsang-ayon. Ang katulad na parirala ay 〜について (tungkol sa), kaya huwag silang paghalu-haluin.`,
     ],
     examples: [
       { jp: `せんせいに たいして しつれいな ことを いった。`, romaji: `sensei ni taishite shitsurei na koto o itta`, meaning: `Nagsabi siya ng bastos na bagay sa guro.` },
@@ -233,7 +233,7 @@ export const n1Lessons: ConceptLesson[] = [
       { jp: `しんじつを きいて、おどろかずには いられなかった。`, romaji: `shinjitsu o kiite, odorokazu ni wa irarenakatta`, meaning: `Nang marinig ang katotohanan, hindi mapigilang magulat.` },
     ],
     remember: `ず + には + いられない = hindi mapigilan. する → せず.`,
-    tip: `Ang paksa ay madalas ang nagsasalita mismo. Para sa ibang tao, gamitin ang "mukhang" (〜ようだ).`,
+    tip: `Karaniwang tungkol ito sa sariling damdamin ng nagsasalita. Para sa ibang tao, idagdag ang 〜ようだ o 〜そうだ: 〜ずにはいられないようだ.`,
     check: { q: `Ano ang する sa pattern na ito?`, options: [`しずに`, `せずに`, `すずに`, `さずに`], answer: 1 },
   },
   {

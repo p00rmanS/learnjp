@@ -434,7 +434,7 @@ export const n4Lessons: ConceptLesson[] = [
     body: [
       `V-て + もいいです ay "puwede". Para magtanong ng pahintulot: ここで しゃしんを とってもいいですか (puwede bang kumuha ng litrato dito?).`,
       `Para sa "bawal", V-て + はいけません. ここで たばこを すってはいけません. Mas malakas ito, madalas nasa karatula o batas.`,
-      `Mas banayad na "ayoko ng ganito" ay 〜ないでください. May lakas na ranggo: ないでください (pakiusap) < てはいけません (bawal).`,
+      `Para sa "huwag mo sana gawin" (pakiusap, hindi batas), gamitin ang 〜ないでください. Mas malakas ang てはいけません (bawal), kaya madalas ito sa karatula o patakaran.`,
     ],
     examples: [
       { jp: `ここに すわってもいいですか。`, romaji: `koko ni suwatte mo ii desu ka`, meaning: `Puwede ba akong umupo dito?` },
