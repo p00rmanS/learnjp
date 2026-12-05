@@ -214,6 +214,44 @@ export const n2Lessons: ConceptLesson[] = [
     tip: `Gamitin ang plain form lang bago ang ものの. Hindi puwede ang ます.`,
     check: { q: `Anong anyo ang kailangan bago ang ものの?`, options: [`ます-form`, `plain form`, `て-form`, `たい-form`], answer: 1 },
   },
+  {
+    id: 'n2-bakari-ka',
+    title: '〜ばかりか: hindi lang... kundi pati',
+    pattern: 'plain + ばかりか、〜も / まで',
+    summary: 'Idagdag ang mas malaking punto.',
+    body: [
+      `〜ばかりか ay "hindi lang ... kundi pati". Ipinapakita nito na may isang bagay na, at higit pa roon ay mayroon pang iba: あめばかりか、かぜも つよい = Hindi lang ulan, malakas din ang hangin.`,
+      `Ang pangalawang bahagi ay karaniwang may も o まで: かれは りょうりが うまいばかりか、せんたくまで しています = Hindi lang magaling siyang magluto, naglalaba pa siya.`,
+      `Ginagamit ito para sa pagdaragdag ng mabigat na punto. Kung pareho lang ang dalawang bagay, mas natural ang だけでなく.`,
+    ],
+    examples: [
+      { jp: `この みせは やすいばかりか、おいしいです。`, romaji: `kono mise wa yasui bakari ka, oishii desu`, meaning: `Hindi lang mura ang tindahan na ito, masarap pa.` },
+      { jp: `にほんごが はなせるばかりか、かんじも かけます。`, romaji: `nihongo ga hanaseru bakari ka, kanji mo kakemasu`, meaning: `Hindi lang marunong magsalita ng Japanese, nakakasulat pa ng kanji.` },
+      { jp: `ともだちばかりか、せんせいまで きてくれた。`, romaji: `tomodachi bakari ka, sensei made kite kureta`, meaning: `Hindi lang mga kaibigan, pati guro ay pumunta.` },
+    ],
+    remember: `ばかりか... も/まで = hindi lang... kundi pati. Ang ikalawa ang mas mabigat.`,
+    tip: `Madalas sa ばかりか ang pinakamabigat na punto ay nasa dulo, kaya doon mo ilagay ang pinakamahalagang impormasyon.`,
+    check: { q: `"Hindi lang masarap, mura pa rin":`, options: [`おいしいばかりか、やすいです`, `おいしいけど、やすいです`, `おいしくて、やすいです`, `おいしいから、やすいです`], answer: 0 },
+  },
+  {
+    id: 'n2-wari-ni',
+    title: '〜わりに: sa dami ng / para sa',
+    pattern: 'plain / N の + わりに(は)',
+    summary: 'Ihambing ang inaasahan sa aktwal na resulta.',
+    body: [
+      `〜わりに(は) ay "para sa" o "kung ikukumpara sa". Ipinapakita nito na ang aktwal na resulta ay hindi tugma sa inaasahan, o kahanga-hanga para sa ganoong kondisyon: ねだんの わりに、いい ものです = Maganda ang kalidad para sa presyo.`,
+      `Ang sinasabi ay nasa unang bahagi, at ang "inaasahan" ay nasa 〜わりに. Kapag ang ikalawa ay negatibo, ibig sabihin ay "mas mababa sa inaasahan": にほんに ながく すんでいる わりに、にほんごが へたです = Matagal na siyang nakatira sa Japan pero mahina pa rin siya sa Japanese.`,
+      `Pareho ang anyo ng pangngalan at pandiwa: N の わりに, V-plain わりに.`,
+    ],
+    examples: [
+      { jp: `ねだんの わりに、とても よい ホテルです。`, romaji: `nedan no wari ni, totemo yoi hoteru desu`, meaning: `Napakagandang hotel para sa presyo.` },
+      { jp: `あの こは としの わりに しっかりしている。`, romaji: `ano ko wa toshi no wari ni shikkari shite iru`, meaning: `Matibay ang batang iyon para sa edad niya.` },
+      { jp: `べんきょうした わりに、テストの てんが わるかった。`, romaji: `benkyou shita wari ni, tesuto no ten ga warukatta`, meaning: `Kahit nag-aral ako, mababa ang score ko sa test.` },
+    ],
+    remember: `〜わりに = kumpara sa inaasahan. Parehong ginagamit ang N の at plain form.`,
+    tip: `Madalas itong ginagamit sa papuri at pagpuna. Sa papuri, kadalasang may kasunod na "maganda" o "matibay". Sa pagpuna, "mahina" o "mababa".`,
+    check: { q: `"Maganda para sa presyo":`, options: [`ねだんのわりに、いい`, `ねだんのために、いい`, `ねだんだから、いい`, `ねだんなら、いい`], answer: 0 },
+  },
 ];
 
 export const n1Lessons: ConceptLesson[] = [
@@ -311,5 +349,43 @@ export const n1Lessons: ConceptLesson[] = [
     remember: `〜きらいがある = may negatibong hilig. Hindi "ayaw".`,
     tip: `Pareho ang baybay ng きらい (ayaw) at ng きらい (hilig), kaya ang konteksto ang magsasabi. Sa pattern na ito, laging puna ito.`,
     check: { q: `Anong kulay ng kahulugan ang taglay?`, options: [`Positibo`, `Negatibo`, `Neutral`, `Pagbati`], answer: 1 },
+  },
+  {
+    id: 'n1-wo-towazu',
+    title: '〜を問わず: anuman ang / walang pinipili',
+    pattern: 'N + を問わず',
+    summary: 'Bukas para sa lahat, walang pinipili.',
+    body: [
+      `〜を問わず ay "anuman ang ___" o "walang pinipili na ___". Ginagamit ito sa mga anunsyo at patakaran: 年齢を問わず、誰でも参加できます = Anuman ang edad, puwedeng sumali ang sinuman.`,
+      `Ang sinusundan ay karaniwang pares ng magkasalungat o magkakaibang kategorya: 男女を問わず (anuman ang lalaki o babae), 国籍を問わず (anuman ang nasyonalidad).`,
+      `Katulad ng 〜にかかわらず, pero mas pormal at mas madalas sa pagsulat, lalo na sa anunsyo ng trabaho o paligsahan.`,
+    ],
+    examples: [
+      { jp: `経験の有無を問わず、応募できます。`, romaji: `keiken no umu o towazu, oubo dekimasu`, meaning: `Puwedeng mag-apply kahit may karanasan o wala.` },
+      { jp: `天候を問わず、試合は行われます。`, romaji: `tenkou o towazu, shiai wa okonawaremasu`, meaning: `Itutuloy ang laro anuman ang panahon.` },
+      { jp: `国籍を問わず、どなたでも歓迎します。`, romaji: `kokuseki o towazu, donata demo kangei shimasu`, meaning: `Tinatanggap ang sinuman, anuman ang nasyonalidad.` },
+    ],
+    remember: `N を問わず = anuman ang N. Karaniwang pares ng magkasalungat (lalaki/babae, may/wala).`,
+    tip: `Sa anunsyo, makikita mo ito palagi sa mga salitang 誰でも (sinuman) at どなたでも (sinuman, magalang). Kabisaduhin bilang isang grupo.`,
+    check: { q: `"Anuman ang edad":`, options: [`年齢を問わず`, `年齢に問わず`, `年齢で問わず`, `年齢を問い`], answer: 0 },
+  },
+  {
+    id: 'n1-katawara',
+    title: '〜かたわら: habang ginagawa rin',
+    pattern: 'V-plain / N の + かたわら(に)',
+    summary: 'Dalawang gawain nang sabay.',
+    body: [
+      `〜かたわら ay "habang ginagawa rin ang ___" o "bukod sa ___". Ipinapakita nito na may pangunahing gawain, at may isa pang ginagawa nang sabay, kadalasan bilang libangan o dagdag na pagsisikap: 仕事の かたわら、大学で勉強している = Habang nagtatrabaho, nag-aaral din ako sa unibersidad.`,
+      `Ang pangunahing gawain ay nasa unang bahagi, at ang pangalawa ay sa 〜かたわら. Sa pandiwa, plain form ang gamit: 趣味で絵を描くかたわら、小説も書いている.`,
+      `Pormal ito at madalas sa pagsulat o talambuhay. Hindi ito gamit para sa dalawang bagay na magkapantay lang.`,
+    ],
+    examples: [
+      { jp: `会社員のかたわら、ブログを書いている。`, romaji: `kaishain no katawara, burogu o kaite iru`, meaning: `Habang empleyado, nagsusulat din ako ng blog.` },
+      { jp: `父は農業のかたわら、地域の子どもたちに野球を教えていた。`, romaji: `chichi wa nougyou no katawara, chiiki no kodomotachi ni yakyuu o oshiete ita`, meaning: `Habang nagsasaka, tinuturuan din ng tatay ko ng baseball ang mga bata sa lugar.` },
+      { jp: `学生のかたわら、アルバイトもしている。`, romaji: `gakusei no katawara, arubaito mo shite iru`, meaning: `Habang estudyante, nagpa-part-time din ako.` },
+    ],
+    remember: `N の かたわら(に) = habang ginagawa rin ang N. Pangunahing gawain ang una.`,
+    tip: `Huwag ihalo sa ながら: ang ながら ay magkasabay na kilos (kumakain habang nanonood), samantalang ang かたわら ay dalawang gawain na mas mahaba ang panahon.`,
+    check: { q: `"Habang nagtatrabaho, nag-aaral din":`, options: [`仕事のかたわら、勉強している`, `仕事を終えて、勉強している`, `仕事のために、勉強している`, `仕事なので、勉強している`], answer: 0 },
   },
 ];
