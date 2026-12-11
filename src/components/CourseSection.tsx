@@ -13,6 +13,7 @@ import {
   type CourseId,
   type CourseState,
 } from '@/services/courses';
+import { courseIdForUnit, loadKanaPath, type PathWeekProgress } from '@/services/kanaPath';
 import type { Item, KanaItem, KanjiItem, Unit } from '@/types';
 
 type View =
@@ -81,7 +82,13 @@ export default function CourseSection() {
     );
   }
 
-  return <Hub states={states} onOpen={(courseId) => setView({ kind: 'course', courseId })} />;
+  return (
+    <Hub
+      states={states}
+      onOpen={(courseId) => setView({ kind: 'course', courseId })}
+      onOpenUnit={(unitId) => setView({ kind: 'unit', courseId: courseIdForUnit(unitId), unitId })}
+    />
+  );
 }
 
 function Progress({ done, total, tone = 'ai' }: { done: number; total: number; tone?: 'ai' | 'matcha' }) {
@@ -96,7 +103,15 @@ function Progress({ done, total, tone = 'ai' }: { done: number; total: number; t
   );
 }
 
-function Hub({ states, onOpen }: { states: Record<string, CourseState>; onOpen: (id: CourseId) => void }) {
+function Hub({
+  states,
+  onOpen,
+  onOpenUnit,
+}: {
+  states: Record<string, CourseState>;
+  onOpen: (id: CourseId) => void;
+  onOpenUnit: (unitId: string) => void;
+}) {
   return (
     <div className="space-y-16">
       <div className="max-w-2xl">
@@ -107,6 +122,8 @@ function Hub({ states, onOpen }: { states: Record<string, CourseState>; onOpen: 
           sunod-sunod. Mas mabisa ang 10 minuto araw-araw kaysa sa mahabang practice minsan sa isang linggo.
         </p>
       </div>
+
+      <KanaPath onOpenUnit={onOpenUnit} />
 
       <section>
         {COURSES.map((course, index) => {
@@ -174,6 +191,90 @@ function Hub({ states, onOpen }: { states: Record<string, CourseState>; onOpen: 
         </ul>
       </section>
     </div>
+  );
+}
+
+function KanaPath({ onOpenUnit }: { onOpenUnit: (unitId: string) => void }) {
+  const [weeks, setWeeks] = useState<PathWeekProgress[] | null>(null);
+
+  useEffect(() => {
+    loadKanaPath().then(setWeeks).catch((error) => console.error('Failed to load kana path:', error));
+  }, []);
+
+  const currentWeek = weeks?.find((w) => !w.done)?.week;
+  const doneWeeks = weeks?.filter((w) => w.done).length ?? 0;
+
+  return (
+    <section className="space-y-6">
+      <div className="border-b border-ink pb-3">
+        <p className="eyebrow">Landas · 12 linggo</p>
+        <h3 className="display mt-2 text-3xl">Mula zero hanggang nababasa ang buong kana</h3>
+        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-2">
+          Sampung minuto sa isang araw ay sapat. Sundin ang linggo-linggo; buksan ang unit at mag-drill ng bawat letra.
+          {weeks && (
+            <>
+              {' '}
+              <span className="tabular-nums text-ink">
+                {doneWeeks} / {weeks.length}
+              </span>{' '}
+              linggo ang tapos na.
+            </>
+          )}
+        </p>
+      </div>
+
+      {!weeks && <p className="text-ink-3">Nilo-load ang landas…</p>}
+
+      {weeks && (
+        <ol className="grid gap-4 sm:grid-cols-2">
+          {weeks.map((week) => {
+            const isCurrent = week.week === currentWeek;
+            const ratio = week.total === 0 ? 0 : week.mastered / week.total;
+            return (
+              <li
+                key={week.week}
+                className={`surface p-5 ${isCurrent ? 'ring-2 ring-ai-600' : ''}`}
+              >
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="display tabular-nums text-sm text-ink-3">Linggo {week.week}</span>
+                  <span
+                    className={`text-xs font-semibold ${
+                      week.done ? 'text-matcha-500' : isCurrent ? 'text-ai-600' : 'text-ink-3'
+                    }`}
+                  >
+                    {week.done ? '✓ Tapos' : isCurrent ? 'Ngayon' : 'Susunod'}
+                  </span>
+                </div>
+                <h4 className="display mt-2 text-xl leading-snug">{week.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-ink-2">{week.tip}</p>
+
+                <div className="mt-4 flex items-center gap-3">
+                  <span className="flex-1">
+                    <Progress done={week.mastered} total={week.total} tone="matcha" />
+                  </span>
+                  <span className="shrink-0 text-xs tabular-nums text-ink-3">
+                    {Math.round(ratio * 100)}%
+                  </span>
+                </div>
+
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {week.unitIds.map((unitId) => (
+                    <li key={unitId}>
+                      <button
+                        onClick={() => onOpenUnit(unitId)}
+                        className="chip hover:border-ai-600 hover:text-ai-600"
+                      >
+                        {week.unitTitles[unitId] ?? unitId}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </section>
   );
 }
 
