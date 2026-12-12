@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ConceptLessons from './ConceptLessons';
+import { loadJlptProgress, type JlptPhaseProgress } from '@/services/jlptPath';
 import { conceptLessons } from '@/db/seeds/concepts';
 import { n5Lessons, n4Lessons } from '@/db/seeds/grammarN5N4';
 import { n3Lessons, n2Lessons, n1Lessons } from '@/db/seeds/grammarN3N1';
@@ -52,6 +53,84 @@ const LEVELS: GrammarLevel[] = [
   },
 ];
 
+function JlptPanel({ onOpenLevel, refreshKey }: { onOpenLevel: (levelId: string) => void; refreshKey: string }) {
+  const [phases, setPhases] = useState<JlptPhaseProgress[] | null>(null);
+
+  // Re-read progress whenever the active level changes, so marks made in a lesson show up here.
+  useEffect(() => {
+    const totals = Object.fromEntries(LEVELS.map((l) => [l.id, l.lessons.map((x) => x.id)]));
+    loadJlptProgress(totals)
+      .then(setPhases)
+      .catch((error) => console.error('Failed to load JLPT progress:', error));
+  }, [refreshKey]);
+
+  const doneCount = phases?.filter((p) => p.done).length ?? 0;
+  const currentId = phases?.find((p) => !p.done)?.id;
+
+  return (
+    <section className="surface space-y-6 p-5 sm:p-8">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+        <div>
+          <p className="eyebrow">Landas papuntang JLPT</p>
+          <h3 className="display mt-2 text-2xl sm:text-3xl">Mula zero hanggang N2</h3>
+        </div>
+        {phases && (
+          <p className="text-sm tabular-nums text-ink-2">
+            {doneCount} / {phases.length} yugto tapos
+          </p>
+        )}
+      </div>
+      <p className="max-w-2xl text-[15px] leading-relaxed text-ink-2">
+        Sundin ang apat na yugto nang sunod-sunod. Bawat yugto ay natatapos kapag nabasa mo na ang lahat ng aralin ng
+        grammar at natapos ang mga unit ng bokabularyo (sa N5 pa lang).
+      </p>
+
+      {!phases && <p className="text-ink-3">Nilo-load ang progreso…</p>}
+
+      {phases && (
+        <ol className="grid gap-3 sm:grid-cols-2">
+          {phases.map((phase) => {
+            const isCurrent = phase.id === currentId;
+            return (
+              <li key={phase.id}>
+                <button
+                  onClick={() => onOpenLevel(phase.grammarLevels[phase.grammarLevels.length - 1])}
+                  className={`group block w-full rounded-md bg-paper-card p-4 text-left shadow-soft transition hover:-translate-y-0.5 hover:shadow-pop ${
+                    isCurrent ? 'ring-2 ring-ai-600' : ''
+                  }`}
+                >
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="text-xs tabular-nums text-ink-3">{phase.months}</span>
+                    <span
+                      className={`text-xs font-semibold ${
+                        phase.done ? 'text-matcha-500' : isCurrent ? 'text-ai-600' : 'text-ink-3'
+                      }`}
+                    >
+                      {phase.done ? '✓ Tapos' : isCurrent ? 'Ngayon' : 'Susunod'}
+                    </span>
+                  </div>
+                  <span className="display mt-1 block text-xl group-hover:text-ai-600">{phase.title}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-ink-2">{phase.goal}</span>
+                  <span className="mt-4 block space-y-1 text-xs tabular-nums text-ink-3">
+                    <span className="block">
+                      Grammar: {phase.grammarRead} / {phase.grammarTotal} nabasa
+                    </span>
+                    {phase.vocabTotal > 0 && (
+                      <span className="block">
+                        Bokabularyo: {phase.vocabDone} / {phase.vocabTotal} unit
+                      </span>
+                    )}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </section>
+  );
+}
+
 export default function GrammarHub() {
   const [activeId, setActiveId] = useState(LEVELS[0].id);
   const level = LEVELS.find((l) => l.id === activeId) ?? LEVELS[0];
@@ -66,6 +145,8 @@ export default function GrammarHub() {
           check.
         </p>
       </div>
+
+      <JlptPanel onOpenLevel={setActiveId} refreshKey={activeId} />
 
       <div role="tablist" aria-label="Antas ng grammar" className="flex flex-wrap gap-2">
         {LEVELS.map((l) => (
