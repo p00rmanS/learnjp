@@ -9,12 +9,12 @@ export const vocabTaglish: Record<string, string> = {
   'vocab-jaane': 'Casual na "bye". Gamitin lang sa kaibigan o kapantay.',
   'vocab-hajimemashite': 'Sinasabi sa unang pagkikita. Sundan ng "yoroshiku onegaishimasu".',
   'vocab-yoroshiku': 'Literal na "pakisamahan mo ako". Sinasabi sa bagong kakilala o katrabaho.',
-  'vocab-arigatou': 'Salamat. Casual, para sa kaibigan.',
+  'vocab-arigatou': 'Salamat, magalang na bersyon (gozaimasu). Sa kaibigan, sabihin lang "arigatou".',
   'vocab-douitashimashite': 'Ito ang sagot kapag may nagpasalamat sa iyo. Ibig sabihin "walang anuman".',
   'vocab-sumimasen': 'Pang-kuha ng atensyon, "excuse me", o "sorry" depende sa sitwasyon. Pinakakapaki-pakinabang na salita!',
-  'vocab-gomen': 'Casual na "sorry". Sa mas magalang na sitwasyon, gamitin ang "gomen nasai".',
+  'vocab-gomen': 'Pangkaraniwang "sorry". Sa kaibigan, paikliin: "gomen" (ごめん).',
   'vocab-hai': 'Oo. Pwede ring ibig sabihin ay "naiintindihan ko" sa usapan.',
-  'vocab-iie': 'Hindi. Mas magalang ang "iie" kaysa "nai".',
+  'vocab-iie': 'Pangkaraniwang "hindi". Sa casual na usapan, madalas ang "uun" (ううん).',
 
   // Everyday small talk
   'vocab-genki': 'Tanong kung kumusta ka. Galing sa "ogenki" na magalang na anyo ng "kalusugan".',
