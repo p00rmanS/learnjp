@@ -118,7 +118,7 @@ function Hub({
         <p className="eyebrow">Kurso</p>
         <h2 className="display mt-3 text-5xl">Matutunan ang sistema ng pagsulat</h2>
         <p className="mt-5 text-[15px] leading-relaxed text-ink-2">
-          Tatlong kurso: hiragana, katakana, at kanji. Ang letra ay "natapos" kapag tama mo itong nasagot nang tatlong
+          Tatlong kurso: hiragana, katakana, at kanji. Ang letra ay &ldquo;natapos&rdquo; kapag tama mo itong nasagot nang tatlong
           sunod-sunod. Mas mabisa ang 10 minuto araw-araw kaysa sa mahabang practice minsan sa isang linggo.
         </p>
       </div>

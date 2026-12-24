@@ -8,23 +8,24 @@ type Rating = 1 | 2 | 3 | 4;
 export function useReviewSession() {
   const { dueCards, stats, sessionTotal, reviewedCount, isLoading } = useFSRSStore();
   const currentCard = dueCards[0];
+  const itemId = currentCard?.itemId;
   const [currentItem, setCurrentItem] = useState<Item | null>(null);
   const startedAtRef = useRef(Date.now());
 
   useEffect(() => {
     startedAtRef.current = Date.now();
-    if (!currentCard) {
+    if (!itemId) {
       setCurrentItem(null);
       return;
     }
     let cancelled = false;
-    db.items.get(currentCard.itemId).then((item) => {
+    db.items.get(itemId).then((item) => {
       if (!cancelled) setCurrentItem(item ?? null);
     });
     return () => {
       cancelled = true;
     };
-  }, [currentCard?.id]);
+  }, [currentCard?.id, itemId]);
 
   function handleReview(rating: Rating) {
     const card = useFSRSStore.getState().dueCards[0];

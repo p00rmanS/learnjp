@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 
 // Stroke practice: trace over a faint copy of the character with a mouse, trackpad, pen, or finger.
 // The check compares where you drew with where the character is. It does not check stroke order.
@@ -69,12 +69,12 @@ export default function TracePad({ character }: { character: string }) {
     setHasInk(false);
   }, [character]);
 
-  function toCanvasPoint(e: React.PointerEvent<HTMLCanvasElement>): Point {
+  function toCanvasPoint(e: ReactPointerEvent<HTMLCanvasElement>): Point {
     const rect = e.currentTarget.getBoundingClientRect();
     return [((e.clientX - rect.left) / rect.width) * SIZE, ((e.clientY - rect.top) / rect.height) * SIZE];
   }
 
-  function handlePointerDown(e: React.PointerEvent<HTMLCanvasElement>) {
+  function handlePointerDown(e: ReactPointerEvent<HTMLCanvasElement>) {
     e.currentTarget.setPointerCapture(e.pointerId);
     drawingRef.current = true;
     strokesRef.current = [...strokesRef.current, [toCanvasPoint(e)]];
@@ -83,7 +83,7 @@ export default function TracePad({ character }: { character: string }) {
     redraw();
   }
 
-  function handlePointerMove(e: React.PointerEvent<HTMLCanvasElement>) {
+  function handlePointerMove(e: ReactPointerEvent<HTMLCanvasElement>) {
     if (!drawingRef.current) return;
     const strokes = strokesRef.current;
     const current = strokes[strokes.length - 1];

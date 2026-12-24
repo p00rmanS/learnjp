@@ -1,4 +1,5 @@
 import type { KanaItem, Unit } from '@/types';
+import type { MichiDB } from '@/db';
 
 // Stage 0 Units structure (12 units total: 6 hiragana + 6 katakana)
 export const stage0Units: Unit[] = [
@@ -144,7 +145,7 @@ export const katakanaItems: KanaItem[] = kanaItems.map((kana) => ({
 }));
 
 // Helper function to seed database
-export async function seedKanaData(db: any) {
+export async function seedKanaData(db: MichiDB) {
   try {
     // Add units
     await db.units.bulkAdd(stage0Units);
