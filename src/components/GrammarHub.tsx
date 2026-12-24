@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import ConceptLessons from './ConceptLessons';
+import N4Quiz from './N4Quiz';
 import { loadJlptProgress, type JlptPhaseProgress } from '@/services/jlptPath';
 import { conceptLessons } from '@/db/seeds/concepts';
 import { n5Lessons, n4Lessons } from '@/db/seeds/grammarN5N4';
@@ -133,7 +134,10 @@ function JlptPanel({ onOpenLevel, refreshKey }: { onOpenLevel: (levelId: string)
 
 export default function GrammarHub() {
   const [activeId, setActiveId] = useState(LEVELS[0].id);
+  const [quizOpen, setQuizOpen] = useState(false);
   const level = LEVELS.find((l) => l.id === activeId) ?? LEVELS[0];
+
+  if (quizOpen) return <N4Quiz onExit={() => setQuizOpen(false)} />;
 
   return (
     <div className="space-y-8">
@@ -147,6 +151,18 @@ export default function GrammarHub() {
       </div>
 
       <JlptPanel onOpenLevel={setActiveId} refreshKey={activeId} />
+
+      <div className="surface flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div>
+          <p className="eyebrow">Pagsasanay · N4</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
+            12 tanong: bokabularyo at grammar ng N4. Bawat sagot ay may paliwanag.
+          </p>
+        </div>
+        <button onClick={() => setQuizOpen(true)} className="btn-ink shrink-0">
+          Simulan ang quiz
+        </button>
+      </div>
 
       <div role="tablist" aria-label="Antas ng grammar" className="flex flex-wrap gap-2">
         {LEVELS.map((l) => (

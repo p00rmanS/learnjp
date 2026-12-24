@@ -3,6 +3,7 @@ import { useUserStore } from '@/stores/userStore';
 import { addItemsToReview } from '@/services/cards';
 import { recordXp } from '@/services/progress';
 import { speak } from '@/utils/speech';
+import TracePad from './TracePad';
 import type { KanaItem } from '@/types';
 
 interface KanaLessonProps {
@@ -49,6 +50,15 @@ export default function KanaLesson({ kana, onLearned }: KanaLessonProps) {
         </button>
       </div>
       <p className="mt-2 text-sm text-ink-3">Say it like: {kana.pronunciation}</p>
+
+      <details className="group mx-auto mt-10 max-w-md text-left">
+        <summary className="cursor-pointer list-none text-center text-sm font-bold text-ai-600 hover:text-ink">
+          Sanayin ang pagsulat ▾
+        </summary>
+        <div className="mt-5">
+          <TracePad key={kana.id} character={kana.character} />
+        </div>
+      </details>
 
       <blockquote className="mx-auto mt-10 max-w-md rounded-md bg-paper-deep/60 p-6 text-left">
         <p className="eyebrow">Memory trick</p>

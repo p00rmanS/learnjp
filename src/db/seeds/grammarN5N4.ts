@@ -366,8 +366,8 @@ export const n4Lessons: ConceptLesson[] = [
       { jp: `もう けっこんしています。`, romaji: `mou kekkon shite imasu`, meaning: `Kasal na siya.` },
     ],
     remember: `〜ている = ginagawa ngayon o kasalukuyang kalagayan.`,
-    tip: `Ang "nakatira" at "kasal" ay laging ている. Hindi sinasabing すみます kapag sinasabi kung saan ka nakatira.`,
-    check: { q: `"Nakatira ako sa Cebu":`, options: [`セブに すみます`, `セブに すんでいます`, `セブで すみました`, `セブを すんでいます`], answer: 1 },
+    tip: `Ang "kasal" ay laging ている (けっこんしています). Ang "nakatira" ay pwedeng すみます o すんでいます: pareho itong tama, pero ang すんでいます ay mas nagdidiin na nakatira ka roon ngayon.`,
+    check: { q: `"Kumakain ako ngayon":`, options: [`いま ごはんを たべます`, `いま ごはんを たべています`, `いま ごはんを たべました`, `いま ごはんを たべたい`], answer: 1 },
   },
   {
     id: 'n4-nai-form',
