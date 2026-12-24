@@ -15,6 +15,7 @@ import { n5Extra5Guides, n5Extra5Stories, n5Extra5Units, n5Extra5Vocab, vocabTag
 import { n5Extra6Guides, n5Extra6Stories, n5Extra6Units, n5Extra6Vocab, vocabTaglish6 } from './lessons-extra6';
 import { deepSections } from './deepLessons';
 import { n4Units, n4Vocab, n4Guides, n4Stories, n4Sections, vocabTaglishN4 } from './lessons-n4';
+import { n4Units2, n4Vocab2, n4Guides2, n4Stories2, n4Sections2, vocabTaglishN42 } from './lessons-n4-2';
 import {
   pundasyonGuides,
   pundasyonLevel,
@@ -247,7 +248,8 @@ function localize(item: Item): Item {
         vocabTaglishPun2[item.id] ??
         vocabTaglishPun3[item.id] ??
         vocabTaglishPun4[item.id] ??
-        vocabTaglishN4[item.id],
+        vocabTaglishN4[item.id] ??
+        vocabTaglishN42[item.id],
     };
   }
   if (item.type === 'grammar') {
@@ -303,11 +305,11 @@ export async function seedLessonContent(db: MichiDB) {
     guide: { ...pundasyonGuides, ...pundasyonGuides2, ...pundasyonGuides3, ...pundasyonGuides4 }[unit.id],
     story: { ...pundasyonStories, ...pundasyonStories2, ...pundasyonStories3, ...pundasyonStories4 }[unit.id],
   }));
-  const n4All = n4Units.map((unit) => ({
+  const n4All = [...n4Units, ...n4Units2].map((unit) => ({
     ...unit,
-    sections: n4Sections[unit.id],
-    guide: n4Guides[unit.id],
-    story: n4Stories[unit.id],
+    sections: { ...n4Sections, ...n4Sections2 }[unit.id],
+    guide: { ...n4Guides, ...n4Guides2 }[unit.id],
+    story: { ...n4Stories, ...n4Stories2 }[unit.id],
   }));
   await db.units.bulkPut([...stage0Units, ...yoonUnits, ...n5All, ...kanjiUnits, ...pundasyonAll, ...n4All]);
   const allItems: Item[] = [
@@ -332,6 +334,7 @@ export async function seedLessonContent(db: MichiDB) {
     ...pundasyonVocab3,
     ...pundasyonVocab4,
     ...n4Vocab,
+    ...n4Vocab2,
   ];
   await db.items.bulkPut(withSeedOrder(allItems.map(localize)));
 }
