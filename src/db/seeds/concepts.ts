@@ -49,6 +49,10 @@ export const conceptLessons: ConceptLesson[] = [
       'Gumawa ng sariling mnemonic. Kung ang "looks like a cat" ay hindi gumagana sa iyo, gumawa ka ng sarili, kahit nakakatawa o weird. Mas natatandaan ang kakaiba.',
       'Pag nagkamali, huwag magalit. Ang mga kamukha (め/ぬ, シ/ツ, ソ/ン) ay hindi pagkukulang mo. Lahat nagkakamali dito.',
     ],
+    examples: [
+      { jp: 'あ い う え お', romaji: 'a i u e o', meaning: 'Unang araw: limang vowel (isang unit)' },
+      { jp: 'か き く け こ', romaji: 'ka ki ku ke ko', meaning: 'Ikalawang araw: ang susunod na row, at balikan ang una' },
+    ],
     remember: 'Maliit na unit, araw-araw, tapos review kinabukasan.',
     tip: 'Mas epektibo ang 10 minuto araw-araw kaysa 1 oras isang beses sa isang linggo.',
     check: { q: 'Gaano karaming kana ang dapat aralin kada araw?', options: ['Lahat ng 46', '5 hanggang 10', '1 lang', '20 o higit pa'], answer: 1 },
